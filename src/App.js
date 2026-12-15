@@ -1,25 +1,19 @@
-import logo from './logo.svg';
-import './App.css';
+import Products from "./Components/Products";
+import {useState} from "react";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    const [newTax, setTax] = useState(25);
+
+    return (
+        <div>
+            <Products tax={25}/>
+            <Products tax={20}/>
+            <div>
+                <Products tax={newTax}/>
+                <input type="number" placeholder="Tax" onInput={(event) => setTax(Number(event.target.value))}/>
+            </div>
+        </div>
+    );
 }
 
 export default App;
