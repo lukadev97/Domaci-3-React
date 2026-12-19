@@ -15,7 +15,7 @@ function Products(props) {
     const [productsPrice, setProductPrice] = useState(0);
 
     function addProduct() {
-        if (productsName === "" || productsPrice === 0) {
+        if (productsName === "" || productsPrice <= 0) {
             return;
         }
 
